@@ -70,4 +70,22 @@ sealed class AnimeFilter<T>(val name: String, var state: T) {
         data class Selection(val index: Int, val ascending: Boolean)
     }
 
+    /**
+     * A text control with autocomplete suggestions, similar to a tag input field.
+     * The user types into a single text field and is offered matching [suggestions]
+     * as they type. Multiple values can be entered separated by `,` or `;`, and a
+     * value may be prefixed with `-` to exclude it.
+     *
+     * @param name The placeholder/label text.
+     * @param hint A greyed-out example shown when the field is empty.
+     * @param state The text written on it.
+     * @param suggestions The list of suggested completions offered while typing.
+     */
+    abstract class AutoComplete(
+        name: String,
+        val hint: String = "",
+        state: String = "",
+        val suggestions: List<String> = emptyList(),
+    ) : AnimeFilter<String>(name, state)
+
 }
